@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <title>Baixar vídeo do Instagram</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <h1>Baixar vídeo do Instagram</h1>
+
+  <button id="current" class="primary" type="button">Baixar o vídeo desta aba</button>
+
+  <div class="sep"><span>ou cole um link</span></div>
+
+  <form id="form">
+    <input id="url" type="text" placeholder="https://www.instagram.com/reel/..." autocomplete="off" spellcheck="false">
+    <button id="go" type="submit">Baixar</button>
+  </form>
+
+  <p id="status" role="status" aria-live="polite"></p>
+
+  <p class="hint">Salva em <b>Downloads › Instagram</b>. O Chrome precisa estar logado no Instagram.</p>
+
+  <script src="popup.js"></script>
+</body>
+</html>

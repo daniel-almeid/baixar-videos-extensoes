@@ -1,0 +1,35 @@
+name: Problema / bug
+description: Algo não está baixando ou deu erro
+labels: [bug]
+body:
+  - type: dropdown
+    id: extensao
+    attributes:
+      label: Extensão
+      options: [Instagram, Twitter / X]
+    validations:
+      required: true
+  - type: dropdown
+    id: sistema
+    attributes:
+      label: Sistema
+      options: [Windows, macOS, Linux]
+    validations:
+      required: true
+  - type: input
+    id: navegador
+    attributes:
+      label: Navegador e versão
+      placeholder: Chrome 131, Edge 131…
+  - type: input
+    id: tipo
+    attributes:
+      label: Tipo de conteúdo
+      placeholder: Reel, Story, carrossel, tweet citado, GIF…
+  - type: textarea
+    id: erro
+    attributes:
+      label: O que aconteceu?
+      description: Copie a mensagem de erro que apareceu na tela. Não cole links de conteúdo privado.
+    validations:
+      required: true

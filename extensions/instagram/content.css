@@ -1,0 +1,88 @@
+/* Camada própria, por cima de toda a página */
+#igdl-layer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  z-index: 2147483000;
+}
+
+.igdl-btn {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 6px 11px 6px 8px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.62);
+  color: #fff;
+  font: 600 13px/1 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  pointer-events: auto;
+  opacity: 0.88;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+  white-space: nowrap;
+  transition: opacity 0.15s ease, background-color 0.15s ease;
+}
+
+.igdl-btn[hidden] {
+  display: none !important;
+}
+
+.igdl-btn:hover,
+.igdl-btn:focus-visible {
+  opacity: 1;
+  background: rgba(0, 0, 0, 0.85);
+  outline: none;
+}
+
+.igdl-btn:focus-visible {
+  box-shadow: 0 0 0 2px #fff, 0 0 0 4px #4f46e5;
+}
+
+.igdl-btn svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+
+.igdl-btn[disabled] {
+  cursor: progress;
+  opacity: 0.75;
+}
+
+#igdl-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  z-index: 2147483647;
+  max-width: min(90vw, 420px);
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: #18181b;
+  color: #fff;
+  font: 500 14px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  text-align: center;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.3);
+  opacity: 0;
+  transform: translate(-50%, 16px);
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+#igdl-toast.igdl-show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+#igdl-toast.igdl-error {
+  background: #b91c1c;
+}
