@@ -8,10 +8,15 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   qualidade:
     name: Lint, validação e testes unitários
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -26,6 +31,7 @@ jobs:
   e2e:
     name: Extensões carregando no Chromium
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     needs: qualidade
     steps:
       - uses: actions/checkout@v4
@@ -46,6 +52,7 @@ jobs:
   instalador-windows:
     name: Instalador no Windows
     runs-on: windows-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - name: Rodar o instalador sem abrir janelas
@@ -68,10 +75,11 @@ jobs:
   instalador-mac:
     name: Instalador no macOS
     runs-on: macos-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - run: bash -n scripts/mac/instalar.sh
       - name: Copiar arquivos (sem abrir o Chrome)
         run: |
-          HOME="$RUNNER_TEMP/home" bash scripts/mac/instalar.sh || true
+          SEM_ABRIR=1 HOME="$RUNNER_TEMP/home" bash scripts/mac/instalar.sh
           test -f "$RUNNER_TEMP/home/Library/Application Support/BaixarVideos/twitter/inject.js"

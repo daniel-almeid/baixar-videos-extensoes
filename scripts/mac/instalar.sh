@@ -27,7 +27,8 @@ for nome in instagram twitter; do
   printf '  OK  %-10s v%s  ->  %s\n' "$nome" "$versao" "$destino/$nome"
 done
 
-if [[ "$(uname)" == "Darwin" ]]; then
+# SEM_ABRIR=1 só copia os arquivos, sem abrir o Chrome nem o Finder (usado no CI).
+if [[ "$(uname)" == "Darwin" && -z "${SEM_ABRIR:-}" ]]; then
   printf '%s' "$destino/instagram" | pbcopy || true
   open -a "Google Chrome" "chrome://extensions" 2>/dev/null || echo "  Abra chrome://extensions manualmente."
   open "$destino"
