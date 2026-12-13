@@ -130,5 +130,6 @@ Projeto independente, sem vínculo com Meta, Instagram ou X Corp. Use para baixa
 
 - **Erick Pereira** — autor original das extensões (versão para macOS).
 - **Daniel Almeida Andrade** — versão multiplataforma (Windows, Edge e Linux), testes automatizados, CI e manutenção.
+- - X: @erickin_p e @danieldevx
 
 Licença [MIT](LICENSE).
