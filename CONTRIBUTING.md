@@ -35,4 +35,4 @@ Erros do service worker aparecem em `chrome://extensions` → **Erros**; erros d
 
 - Rode `npm run check`.
 - Suba a `version` no `manifest.json` da extensão alterada e registre no `CHANGELOG.md`.
-- Para publicar uma versão: `git tag vX.Y.Z && git push --tags` — o GitHub Actions cria o Release com os `.zip`.
+- Para publicar uma versão: em **Releases → Draft a new release**, crie a tag `vX.Y.Z` e publique. O GitHub Actions anexa os `.zip` automaticamente.
