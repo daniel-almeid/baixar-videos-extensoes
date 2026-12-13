@@ -57,7 +57,7 @@ jobs:
           $base = Join-Path $env:LOCALAPPDATA 'BaixarVideos'
           foreach ($nome in 'instagram', 'twitter') {
             $m = Get-Content (Join-Path $base "$nome\manifest.json") -Raw | ConvertFrom-Json
-            if ($m.manifest_version -ne 3) { throw "$nome: manifest inválido" }
+            if ($m.manifest_version -ne 3) { throw "${nome}: manifest inválido" }
             Write-Host "$nome v$($m.version) instalado"
           }
           if (-not (Test-Path (Join-Path $base 'twitter\inject.js'))) { throw 'inject.js não foi copiado' }
